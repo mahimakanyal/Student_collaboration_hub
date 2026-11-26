@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Discussions')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('discussions')}"></nav>
+<main class="container">
+    <div class="page-head"><h1>🗨️ Discussions</h1><p>Ask doubts and share ideas with other students.</p></div>
+
+    <div class="two-col">
+        <div class="card">
+            <h2>➕ Start a discussion</h2>
+            <form action="/discussions/add" method="post">
+                <label for="studentName">Your name</label>
+                <input type="text" id="studentName" name="studentName" th:value="${session.studentName}" placeholder="Enter your name" required>
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" placeholder="What is your topic?" required>
+                <label for="content">Content</label>
+                <textarea id="content" name="content" placeholder="Write your question or discussion..." required></textarea>
+                <button type="submit" class="btn-block">Post discussion</button>
+            </form>
+        </div>
+
+        <div>
+            <h2>💬 Recent discussions</h2>
+            <div class="empty" th:if="${#lists.isEmpty(discussions)}">No discussions yet. Start one!</div>
+            <div class="stack">
+                <div class="card post" th:each="discussion : ${discussions}">
+                    <div class="avatar"
+                         th:text="${discussion.studentName != null and !#strings.isEmpty(discussion.studentName)} ? ${#strings.toUpperCase(#strings.substring(discussion.studentName, 0, 1))} : '?'">S</div>
+                    <div>
+                        <h3 th:text="${discussion.title}">Title</h3>
+                        <p th:text="${discussion.content}">Content</p>
+                        <small class="muted">Posted by <b th:text="${discussion.studentName}">Student</b></small>
+                        <hr>
+
+<h4>💬 Replies</h4>
+
+<div th:each="comment : ${commentsByDiscussion[discussion.id]}">
+    <p>
+        <b th:text="${comment.studentName}">Student</b>:
+        <span th:text="${comment.content}">Comment</span>
+    </p>
+</div>
+
+<form th:action="@{/discussions/{id}/comment(id=${discussion.id})}"
+      method="post">
+
+    <input type="hidden"
+           name="studentName"
+           th:value="${session.studentName}">
+
+    <textarea name="content"
+              placeholder="Write a reply..."
+              required></textarea>
+
+    <button type="submit">Reply</button>
+</form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

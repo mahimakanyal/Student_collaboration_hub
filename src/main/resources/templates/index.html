@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Home')}"></head>
+<body>
+<nav class="topbar">
+    <div class="topbar-inner">
+        <a class="brand" th:href="@{/}">🎓 Student Collaboration Hub</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-burger">☰</label>
+        <div class="nav-links">
+            <a href="#features">Features</a>
+            <a href="#about">About</a>
+            <a th:href="@{/admin/login}">Admin</a>
+            <a th:href="@{/login}">Login</a>
+            <a class="btn btn-sm" th:href="@{/register}" style="color:#fff">Register</a>
+        </div>
+    </div>
+</nav>
+
+<section class="hero">
+    <div>
+        <h1>Learn, build and <span>collaborate</span> — in one place.</h1>
+        <p>Share notes, form project teams, track tasks, discuss doubts, chat in real time and study smarter with AI — made for college students.</p>
+        <div class="row" style="margin-top:22px">
+            <a class="btn" th:href="@{/register}" style="padding:12px 24px">Get Started</a>
+            <a class="btn btn-outline" th:href="@{/login}" style="padding:12px 24px">Login</a>
+        </div>
+    </div>
+    <div class="hero-card">
+        <h2>🤝 Collaborate &amp; Learn</h2>
+        <p style="color:#e0e7ff;margin:0">Stop switching between WhatsApp, Drive and task apps. Everything your team needs is now one platform.</p>
+    </div>
+</section>
+
+<section id="features" class="section">
+    <h2>Everything students need</h2>
+    <div class="grid">
+        <div class="tile"><span class="ico">📚</span><h3>Notes</h3><p>Upload, search and share study notes (PDF, DOCX, PPT).</p></div>
+        <div class="tile"><span class="ico">🤖</span><h3>AI Study Tools</h3><p>Instant summaries and practice questions from your notes.</p></div>
+        <div class="tile"><span class="ico">👥</span><h3>Projects</h3><p>Post a project, list required skills and find teammates.</p></div>
+        <div class="tile"><span class="ico">✅</span><h3>Tasks</h3><p>Plan work with deadlines and a simple status board.</p></div>
+        <div class="tile"><span class="ico">💬</span><h3>Discussions &amp; Chat</h3><p>Ask doubts and talk with classmates in real time.</p></div>
+        <div class="tile"><span class="ico">🔔</span><h3>Notifications</h3><p>Stay updated on projects, tasks and discussions.</p></div>
+    </div>
+</section>
+
+<section id="about" class="section" style="text-align:center;padding-top:0">
+    <h2>About</h2>
+    <p class="muted" style="max-width:640px;margin:auto">Student Collaboration Hub makes academic collaboration easier, faster and more organized. Built by Team CODESPARK.</p>
+</section>
+<footer class="site">© Student Collaboration Hub · Team CODESPARK</footer>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminbar('home')}"></nav>
+<main class="container">
+    <div class="hero-welcome" style="background:linear-gradient(135deg,#111827,#4338ca)">
+        <h1>Welcome, Admin 👋</h1>
+        <p>Manage and monitor the Student Collaboration Hub.</p>
+    </div>
+    <div class="alert alert-ok" th:if="${param.registered}">New admin created successfully.</div>
+
+    <div class="grid">
+        <a class="tile" th:href="@{/admin/students}"><span class="ico">👨‍🎓</span><h3>Students</h3><p>View and search registered students.</p></a>
+        <a class="tile" th:href="@{/admin/projects}"><span class="ico">🤝</span><h3>Projects</h3><p>Review projects and update progress.</p></a>
+        <a class="tile" th:href="@{/notes}"><span class="ico">📚</span><h3>Notes</h3><p>Review uploaded study notes.</p></a>
+        <a class="tile" th:href="@{/tasks}"><span class="ico">✅</span><h3>Tasks</h3><p>View tasks created on the platform.</p></a>
+        <a class="tile" th:href="@{/discussions}"><span class="ico">🗨️</span><h3>Discussions</h3><p>Review student discussions.</p></a>
+        <a class="tile" th:href="@{/notifications}"><span class="ico">🔔</span><h3>Notifications</h3><p>Manage platform notifications.</p></a>
+    </div>
+</main>
+</body>
+</html>

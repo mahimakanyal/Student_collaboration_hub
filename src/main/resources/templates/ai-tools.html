@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('AI Tools')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('ai')}"></nav>
+<main class="container">
+    <div class="page-head"><h1>🤖 AI Study Tools</h1><p>Paste your study material and let AI do the heavy lifting.</p></div>
+
+    <div class="alert alert-error" th:if="${error != null}" th:text="${error}">Error</div>
+
+    <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(380px,1fr))">
+        <div class="card">
+            <h2>📄 Summary generator</h2>
+            <form action="/ai-tools/summary" method="post" onsubmit="this.querySelector('button').textContent='Generating...'">
+                <label for="summaryText">Study material</label>
+                <textarea id="summaryText" name="text" placeholder="Paste your notes here..." th:text="${originalText}" required></textarea>
+                <button type="submit" class="btn-block">Generate summary</button>
+            </form>
+            <div class="result" th:if="${summary != null and !summary.isEmpty()}">
+                <h3>Generated summary</h3><span th:text="${summary}"></span>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>❓ Practice question generator</h2>
+            <form action="/ai-tools/questions" method="post" onsubmit="this.querySelector('button').textContent='Generating...'">
+                <label for="questionText">Study material</label>
+                <textarea id="questionText" name="text" placeholder="Paste the topic or notes here..." th:text="${originalText}" required></textarea>
+                <button type="submit" class="btn-block">Generate questions</button>
+            </form>
+            <div class="result" th:if="${questions != null and !questions.isEmpty()}">
+                <h3>Generated questions</h3><span th:text="${questions}"></span>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

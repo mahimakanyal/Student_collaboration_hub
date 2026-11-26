@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Notifications')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('notifications')}"></nav>
+<main class="container">
+    <div class="page-head"><h1>🔔 Notifications</h1><p>Updates about projects, tasks and discussions.</p></div>
+
+    <div class="two-col">
+        <div class="card">
+            <h2>➕ Create notification</h2>
+            <form action="/notifications/add" method="post">
+                <label for="message">Message</label>
+                <input type="text" id="message" name="message" placeholder="Enter notification message" required>
+                <label for="type">Type</label>
+                <select id="type" name="type" required>
+                    <option value="Project">Project</option>
+                    <option value="Task">Task</option>
+                    <option value="Discussion">Discussion</option>
+                    <option value="General">General</option>
+                </select>
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    <option value="Unread">Unread</option>
+                    <option value="Read">Read</option>
+                </select>
+                <button type="submit" class="btn-block">Add notification</button>
+            </form>
+        </div>
+
+        <div>
+            <h2>Recent notifications</h2>
+            <div class="empty" th:if="${notifications.isEmpty()}">No notifications available.</div>
+            <div class="stack">
+                <div class="card notif" th:each="notification : ${notifications}">
+                    <span class="ico" th:text="${notification.type == 'Project'} ? '👥' : (${notification.type == 'Task'} ? '✅' : (${notification.type == 'Discussion'} ? '🗨️' : '📢'))">📢</span>
+                    <div style="flex:1">
+                        <div class="spread">
+                            <h3 th:text="${notification.type}" style="margin:0">General</h3>
+                            <span class="badge" th:text="${notification.status}"
+                                  th:classappend="${#strings.toLowerCase(notification.status)}">Unread</span>
+                        </div>
+                        <p style="margin:6px 0 0" th:text="${notification.message}">Message</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

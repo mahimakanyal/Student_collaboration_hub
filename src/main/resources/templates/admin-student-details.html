@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Student Details')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminbar('students')}"></nav>
+<main class="container" style="max-width:640px">
+    <div class="card">
+        <div class="post" style="margin-bottom:10px">
+            <div class="avatar" style="width:54px;height:54px;font-size:1.3rem"
+                 th:text="${#strings.toUpperCase(#strings.substring(student.name, 0, 1))}">S</div>
+            <div><h1 style="margin:0" th:text="${student.name}">Name</h1><span class="muted" th:text="${student.email}">email</span></div>
+        </div>
+        <div class="detail"><span class="label">Student ID</span><span th:text="${student.id}"></span></div>
+        <div class="detail"><span class="label">College</span><span th:text="${student.college}"></span></div>
+        <div class="detail"><span class="label">Course</span><span th:text="${student.course}"></span></div>
+        <div class="detail"><span class="label">Role</span><span class="badge" th:text="${student.role}"></span></div>
+        <a class="btn btn-outline" th:href="@{/admin/students}" style="margin-top:18px">← Back to students</a>
+    </div>
+</main>
+</body>
+</html>

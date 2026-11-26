@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Admin Login')}"></head>
+<body>
+<div class="auth-wrap" style="background:linear-gradient(135deg,#111827,#4338ca)">
+    <div class="auth-card">
+        <h1>🛡️ Admin login</h1>
+        <p class="sub">Authorized administrators only</p>
+        <div class="alert alert-error" th:if="${param.error}">Invalid admin email or password.</div>
+        <form action="/admin/login" method="post">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="Enter admin email" required>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Enter password" required>
+            <button type="submit" class="btn-block">Login as admin</button>
+        </form>
+        <p class="foot"><a th:href="@{/login}">← Student login</a></p>
+    </div>
+</div>
+</body>
+</html>

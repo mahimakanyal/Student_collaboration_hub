@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Students')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminbar('students')}"></nav>
+<main class="container">
+    <div class="page-head"><h1>👨‍🎓 Student management</h1><p>View and search registered students by name or email.</p></div>
+
+    <form action="/admin/students" method="get" class="row" style="margin-bottom:16px;flex-wrap:nowrap">
+        <input type="text" name="keyword" placeholder="Search by student name or email..." th:value="${keyword}" style="margin:0">
+        <button type="submit" style="flex:none">Search</button>
+        <a class="btn btn-outline" th:href="@{/admin/students}" style="flex:none">Reset</a>
+    </form>
+
+    <p class="muted">Students found: <b th:text="${#lists.size(students)}">0</b></p>
+
+    <div class="table-wrap">
+        <table>
+            <thead><tr><th>#</th><th>Name</th><th>Email</th><th>College</th><th>Course</th><th>Role</th></tr></thead>
+            <tbody>
+            <tr th:each="student, stat : ${students}">
+                <td th:text="${stat.count}">1</td>
+                <td><a th:href="@{/admin/students/{id}(id=${student.id})}" th:text="${student.name}">Name</a></td>
+                <td th:text="${student.email}">email</td>
+                <td th:text="${student.college}">College</td>
+                <td th:text="${student.course}">Course</td>
+                <td><span class="badge" th:text="${student.role}">STUDENT</span></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(students)}"><td colspan="6" class="muted" style="text-align:center">No matching students found.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+</body>
+</html>

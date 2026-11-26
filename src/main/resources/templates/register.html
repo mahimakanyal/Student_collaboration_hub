@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Register')}"></head>
+<body>
+<div class="auth-wrap">
+    <div class="auth-card">
+        <h1>Create account</h1>
+        <p class="sub">Join Student Collaboration Hub</p>
+
+        <form action="/register" method="post">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <label for="college">College name</label>
+            <input type="text" id="college" name="college" placeholder="Enter your college name" required>
+            <label for="course">Course</label>
+            <select id="course" name="course" required>
+                <option value="">Select course</option>
+                <option value="BCA">BCA</option>
+                <option value="B.Tech">B.Tech</option>
+                <option value="MCA">MCA</option>
+                <option value="Other">Other</option>
+            </select>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" placeholder="Create a password" minlength="6" required>
+            <button type="submit" class="btn-block">Register</button>
+        </form>
+        <p class="foot">Already have an account? <a th:href="@{/login}">Login</a></p>
+    </div>
+</div>
+</body>
+</html>

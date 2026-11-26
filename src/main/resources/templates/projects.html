@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Projects')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('projects')}"></nav>
+<main class="container">
+    <div class="page-head"><h1>👥 Projects</h1><p>Create a project, list the skills you need and find teammates.</p></div>
+
+    <div class="two-col">
+        <div class="card">
+            <h2>➕ Create new project</h2>
+            <form action="/projects/add" method="post">
+                <label for="title">Project title</label>
+                <input type="text" id="title" name="title" placeholder="Enter project title" required>
+                <label for="description">Description</label>
+                <textarea id="description" name="description" placeholder="Describe your project" required></textarea>
+                <label for="skills">Required skills</label>
+                <input type="text" id="skills" name="skills" placeholder="e.g. Java, React, Python" required>
+                <label for="status">Status</label>
+                <select id="status" name="status" required>
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Completed">Completed</option>
+                </select>
+                <button type="submit" class="btn-block">Create project</button>
+            </form>
+        </div>
+
+        <div>
+            <h2>📋 Available projects (<span th:text="${#lists.size(projects)}">0</span>)</h2>
+            <div class="empty" th:if="${#lists.isEmpty(projects)}">No projects yet. Create the first one!</div>
+
+            <div class="stack">
+                <div class="card" th:each="project : ${projects}">
+                    <div class="spread">
+                        <h3 th:text="${project.title}">Project title</h3>
+                        <span class="badge" th:text="${project.status}"
+                              th:classappend="${#strings.replace(#strings.toLowerCase(project.status), ' ', '-')}">Open</span>
+                    </div>
+                    <p class="muted" th:text="${project.description}" style="margin:0 0 10px">Description</p>
+
+                    <div th:if="${project.skills != null}">
+                        <span class="chip" th:each="s : ${#strings.arraySplit(project.skills, ',')}" th:text="${#strings.trim(s)}">Java</span>
+                    </div>
+
+                    <div class="spread" style="margin-top:8px"><small class="muted">Progress</small>
+                        <small><b th:text="${(project.progress != null ? project.progress : 0) + '%'}">0%</b></small></div>
+                    <div class="progress"><div th:style="|width:${project.progress != null ? project.progress : 0}%|"></div></div>
+
+                    <!-- Join requests -->
+                    <details th:if="${joinRequests[project.id] != null and !joinRequests[project.id].isEmpty()}" style="margin-bottom:12px">
+                        <summary style="cursor:pointer;font-weight:700">📩 Join requests (<span th:text="${joinRequests[project.id].size()}">0</span>)</summary>
+                        <div th:each="request : ${joinRequests[project.id]}" class="item" style="margin-top:10px">
+                            <div class="spread">
+                                <div><b th:text="${request.studentName}">Student</b><br>
+                                    <small class="muted" th:text="${request.studentEmail}">email</small></div>
+                                <span class="badge" th:text="${request.status}"
+                                      th:classappend="${#strings.toLowerCase(request.status)}">Pending</span>
+                            </div>
+                            <div class="row" style="margin-top:10px" th:if="${request.status == 'Pending'}">
+                                <form action="/projects/request/status" method="post" class="inline">
+                                    <input type="hidden" name="requestId" th:value="${request.id}">
+                                    <input type="hidden" name="status" value="Accepted">
+                                    <button type="submit" class="btn-sm btn-green">✅ Accept</button>
+                                </form>
+                                <form action="/projects/request/status" method="post" class="inline">
+                                    <input type="hidden" name="requestId" th:value="${request.id}">
+                                    <input type="hidden" name="status" value="Rejected">
+                                    <button type="submit" class="btn-sm btn-red">❌ Reject</button>
+                                </form>
+                            </div>
+                        </div>
+                    </details>
+
+                    <!-- Join form -->
+                    <form action="/projects/join" method="post" style="border-top:1px solid var(--border);padding-top:14px">
+                        <input type="hidden" name="projectId" th:value="${project.id}">
+                        <div class="row" style="flex-wrap:nowrap">
+                            <input type="text" name="studentName" placeholder="Your name" th:value="${session.studentName}" required style="margin:0">
+                            <input type="email" name="studentEmail" placeholder="Your email" required style="margin:0">
+                            <button type="submit" style="flex:none">🤝 Join</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

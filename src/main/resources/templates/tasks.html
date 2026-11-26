@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Tasks')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('tasks')}"></nav>
+<main class="container">
+    <div class="page-head"><h1>✅ Tasks</h1><p>Plan your work and move tasks across the board.</p></div>
+
+    <div class="stats">
+        <div class="stat"><span>Total tasks</span><strong th:text="${#lists.size(tasks)}">0</strong></div>
+        <div class="stat"><span>Pending</span><strong th:text="${tasks.?[status == 'Pending'].size()}">0</strong></div>
+        <div class="stat"><span>In progress</span><strong th:text="${tasks.?[status == 'In Progress'].size()}">0</strong></div>
+        <div class="stat"><span>Completed</span><strong th:text="${tasks.?[status == 'Completed'].size()}">0</strong></div>
+    </div>
+
+    <div class="card" style="margin-bottom:24px">
+        <h2>➕ Create new task</h2>
+        <form action="/tasks/add" method="post">
+            <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 16px">
+                <div><label for="title">Task title</label>
+                    <input type="text" id="title" name="title" placeholder="Enter task title" required></div>
+                <div><label for="deadline">Deadline</label>
+                    <input type="date" id="deadline" name="deadline" required></div>
+                <div><label for="status">Status</label>
+                    <select id="status" name="status" required>
+                        <option value="Pending">Pending</option>
+                        <option value="In Progress">In Progress</option>
+                        <option value="Completed">Completed</option>
+                    </select></div>
+            </div>
+            <label for="description">Description</label>
+            <textarea id="description" name="description" placeholder="Describe the task" style="min-height:80px" required></textarea>
+            <button type="submit">Create task</button>
+        </form>
+    </div>
+
+    <div class="kanban">
+        <div class="col">
+            <h3>Pending <span class="badge" th:text="${tasks.?[status == 'Pending'].size()}">0</span></h3>
+            <div class="item" th:each="task : ${tasks}" th:if="${task.status == 'Pending'}">
+                <h3 th:text="${task.title}">Task title</h3>
+                <p th:text="${task.description}">Description</p>
+                <p style="margin:0 0 10px">📅 <b th:text="${task.deadline}">2026-10-10</b></p>
+                <div class="row">
+                    <form action="/tasks/status" method="post" class="inline">
+                        <input type="hidden" name="taskId" th:value="${task.id}">
+                        <input type="hidden" name="status" value="In Progress">
+                        <button type="submit" class="btn-sm btn-outline">🔄 In progress</button>
+                    </form>
+                    <form action="/tasks/status" method="post" class="inline">
+                        <input type="hidden" name="taskId" th:value="${task.id}">
+                        <input type="hidden" name="status" value="Completed">
+                        <button type="submit" class="btn-sm btn-green">✅ Done</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h3>In Progress <span class="badge" th:text="${tasks.?[status == 'In Progress'].size()}">0</span></h3>
+            <div class="item" th:each="task : ${tasks}" th:if="${task.status == 'In Progress'}">
+                <h3 th:text="${task.title}">Task title</h3>
+                <p th:text="${task.description}">Description</p>
+                <p style="margin:0 0 10px">📅 <b th:text="${task.deadline}">2026-10-10</b></p>
+                <div class="row">
+                    <form action="/tasks/status" method="post" class="inline">
+                        <input type="hidden" name="taskId" th:value="${task.id}">
+                        <input type="hidden" name="status" value="Completed">
+                        <button type="submit" class="btn-sm btn-green">✅ Done</button>
+                    </form>
+                    <form action="/tasks/status" method="post" class="inline">
+                        <input type="hidden" name="taskId" th:value="${task.id}">
+                        <input type="hidden" name="status" value="Pending">
+                        <button type="submit" class="btn-sm btn-outline">⏪ Pending</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h3>Completed <span class="badge" th:text="${tasks.?[status == 'Completed'].size()}">0</span></h3>
+            <div class="item" th:each="task : ${tasks}" th:if="${task.status == 'Completed'}">
+                <h3 th:text="${task.title}">Task title</h3>
+                <p th:text="${task.description}">Description</p>
+                <p style="margin:0 0 10px">📅 <b th:text="${task.deadline}">2026-10-10</b></p>
+                <div class="row">
+                    <form action="/tasks/status" method="post" class="inline">
+                        <input type="hidden" name="taskId" th:value="${task.id}">
+                        <input type="hidden" name="status" value="In Progress">
+                        <button type="submit" class="btn-sm btn-outline">🔄 Reopen</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+</body>
+</html>

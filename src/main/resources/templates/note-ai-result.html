@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('AI Result')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('notes')}"></nav>
+<main class="container" style="max-width:820px">
+    <div class="card">
+        <h1 th:text="${aiTitle}">AI Result</h1>
+        <p class="muted">Note: <strong th:text="${aiNote.title}">Note title</strong></p>
+
+        <div class="alert alert-error" th:if="${aiError != null}" th:text="${aiError}">Error</div>
+        <div class="result" th:if="${aiResult != null}" th:text="${aiResult}">AI generated content</div>
+
+        <div class="row" style="margin-top:18px">
+            <a class="btn btn-outline" th:href="@{/notes}">← Back to notes</a>
+            <a class="btn btn-outline" th:href="@{/notes/summary/{id}(id=${aiNote.id})}">Summary</a>
+            <a class="btn btn-outline" th:href="@{/notes/questions/{id}(id=${aiNote.id})}">Questions</a>
+        </div>
+    </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Dashboard')}"></head>
+<body>
+<nav th:replace="~{fragments :: navbar('dashboard')}"></nav>
+<main class="container">
+    <div class="hero-welcome">
+        <h1>Welcome, <span th:text="${session.studentName ?: 'Student'}">Student</span> 👋</h1>
+        <p>Manage your notes, projects, tasks and discussions from one place.</p>
+    </div>
+
+    <div class="grid">
+        <a class="tile" th:href="@{/notes}"><span class="ico">📚</span><h3>Notes</h3><p>Upload and share study notes.</p></a>
+        <a class="tile" th:href="@{/projects}"><span class="ico">👥</span><h3>Projects</h3><p>Find teammates and collaborate.</p></a>
+        <a class="tile" th:href="@{/tasks}"><span class="ico">✅</span><h3>Tasks</h3><p>Manage tasks and deadlines.</p></a>
+        <a class="tile" th:href="@{/discussions}"><span class="ico">🗨️</span><h3>Discussions</h3><p>Ask doubts and discuss topics.</p></a>
+        <a class="tile" th:href="@{/notifications}"><span class="ico">🔔</span><h3>Notifications</h3><p>See your latest updates.</p></a>
+        <a class="tile" th:href="@{/ai-tools}"><span class="ico">🤖</span><h3>AI Tools</h3><p>Generate summaries and questions.</p></a>
+        <a class="tile" th:href="@{/chat}"><span class="ico">💬</span><h3>Live Chat</h3><p>Chat with students in real time.</p></a>
+    </div>
+</main>
+</body>
+</html>

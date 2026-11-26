@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${title} + ' · Student Collaboration Hub'">Student Collaboration Hub</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}">
+</head>
+<body>
+
+<!-- Student navigation: use  <nav th:replace="~{fragments :: navbar('notes')}"></nav> -->
+<nav class="topbar" th:fragment="navbar(active)">
+    <div class="topbar-inner">
+        <a class="brand" th:href="@{/dashboard}">🎓 Student Collaboration Hub</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-burger">☰</label>
+        <div class="nav-links">
+            <a th:href="@{/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">Dashboard</a>
+            <a th:href="@{/notes}" th:classappend="${active == 'notes'} ? 'active'">Notes</a>
+            <a th:href="@{/projects}" th:classappend="${active == 'projects'} ? 'active'">Projects</a>
+            <a th:href="@{/tasks}" th:classappend="${active == 'tasks'} ? 'active'">Tasks</a>
+            <a th:href="@{/discussions}" th:classappend="${active == 'discussions'} ? 'active'">Discussions</a>
+            <a th:href="@{/notifications}" th:classappend="${active == 'notifications'} ? 'active'">Notifications</a>
+            <a th:href="@{/ai-tools}" th:classappend="${active == 'ai'} ? 'active'">AI Tools</a>
+            <a th:href="@{/chat}" th:classappend="${active == 'chat'} ? 'active'">Chat</a>
+            <a class="logout" th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Admin navigation: <nav th:replace="~{fragments :: adminbar('students')}"></nav> -->
+<nav class="topbar admin" th:fragment="adminbar(active)">
+    <div class="topbar-inner">
+        <a class="brand" th:href="@{/admin}">🛡️ Admin Panel</a>
+        <input type="checkbox" id="nav-toggle" class="nav-toggle">
+        <label for="nav-toggle" class="nav-burger">☰</label>
+        <div class="nav-links">
+            <a th:href="@{/admin}" th:classappend="${active == 'home'} ? 'active'">Overview</a>
+            <a th:href="@{/admin/students}" th:classappend="${active == 'students'} ? 'active'">Students</a>
+            <a th:href="@{/admin/projects}" th:classappend="${active == 'projects'} ? 'active'">Projects</a>
+            <a th:href="@{/notes}">Notes</a>
+            <a th:href="@{/tasks}">Tasks</a>
+            <a th:href="@{/discussions}">Discussions</a>
+            <a th:href="@{/notifications}">Notifications</a>
+            <a th:href="@{/admin/register}" th:classappend="${active == 'register'} ? 'active'">Add admin</a>
+            <a class="logout" th:href="@{/logout}">Logout</a>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

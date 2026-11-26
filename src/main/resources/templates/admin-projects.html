@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: head('Project Review')}"></head>
+<body>
+<nav th:replace="~{fragments :: adminbar('projects')}"></nav>
+<main class="container">
+    <div class="page-head"><h1>Project monitoring</h1><p>Review projects and update their completion progress.</p></div>
+
+    <div class="stats">
+        <div class="stat"><span>Total projects</span><strong th:text="${totalProjects}">0</strong></div>
+        <div class="stat"><span>Open projects</span><strong th:text="${openProjects}">0</strong></div>
+    </div>
+
+    <div class="empty" th:if="${#lists.isEmpty(projects)}">No projects have been created yet.</div>
+
+    <div class="grid" th:if="${!#lists.isEmpty(projects)}">
+        <div class="card" th:each="project : ${projects}">
+            <div class="spread">
+                <h3 th:text="${project.title}">Project title</h3>
+                <span class="badge" th:text="${project.status}"
+                      th:classappend="${#strings.replace(#strings.toLowerCase(project.status), ' ', '-')}">Open</span>
+            </div>
+            <p class="muted" th:text="${project.description}" style="margin:0 0 8px">Description</p>
+            <div th:if="${project.skills != null}">
+                <span class="chip" th:each="s : ${#strings.arraySplit(project.skills, ',')}" th:text="${#strings.trim(s)}">Skill</span>
+            </div>
+
+            <div class="spread" style="margin-top:8px"><small class="muted">Progress</small>
+                <b th:text="${(project.progress != null ? project.progress : 0) + '%'}">0%</b></div>
+            <div class="progress"><div th:style="|width:${project.progress != null ? project.progress : 0}%|"></div></div>
+
+            <form th:action="@{/admin/projects/{id}/progress(id=${project.id})}" method="post" class="row" style="flex-wrap:nowrap">
+                <input type="number" name="progress" min="0" max="100" required
+                       th:value="${project.progress != null ? project.progress : 0}" style="margin:0" aria-label="Progress percentage">
+                <button type="submit" style="flex:none">Update</button>
+            </form>
+        </div>
+    </div>
+</main>
+</body>
+</html>
